@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>블라썸 데이즈 - 일상에 꽃을 더하다</title>
+    <!-- Tailwind CSS 로드 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Noto Sans KR 폰트 적용 및 기본 스타일 설정 */
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #FEFAF6; /* 부드러운 크림색 배경 */
+        }
+        /* 히어로 섹션 비디오 스타일 */
+        #hero-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: -1;
+            transform: translateX(-50%) translateY(-50%);
+            object-fit: cover;
+        }
+        /* 버튼 애니메이션 */
+        .cta-button {
+            transition: all 0.3s ease;
+        }
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(240, 99, 164, 0.3), 0 4px 6px -2px rgba(240, 99, 164, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 헤더 / 네비게이션 (데스크톱/모바일) -->
+    <header class="bg-white/90 backdrop-blur-sm shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-pink-600 tracking-wide">Blossom Days</a>
+            <nav class="hidden sm:flex space-x-8 font-medium">
+                <a href="#signature" class="text-gray-600 hover:text-pink-500 transition duration-300">시그니처</a>
+                <a href="#seasonal" class="text-gray-600 hover:text-pink-500 transition duration-300">계절 상품</a>
+                <a href="#review" class="text-gray-600 hover:text-pink-500 transition duration-300">고객 후기</a>
+                <a href="#contact" class="text-gray-600 hover:text-pink-500 transition duration-300">오시는 길</a>
+            </nav>
+            <button class="sm:hidden p-2 rounded-lg text-gray-700 hover:bg-gray-100 transition duration-300">
+                <!-- 햄버거 아이콘 -->
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- 1. 히어로 섹션 (vid01.mp4 - 꽃집 분위기/전경) -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- 비디오 배경 -->
+        <video autoplay muted loop id="hero-video" playsinline>
+            <!-- vid01.mp4은 꽃집의 따뜻하고 감성적인 분위기를 담은 메인 비주얼 영상으로 가정합니다. -->
+            <source src="vid01.mp4" type="video/mp4">
+            브라우저가 비디오를 지원하지 않습니다.
+        </video>
+        <!-- 오버레이 및 텍스트 -->
+        <div class="absolute inset-0 bg-black/40 z-0"></div>
+        <div class="relative z-10 text-center text-white p-6">
+            <h1 class="text-4xl sm:text-6xl font-bold mb-4 animate-fadeIn">
+                Blossom Days, 일상에 꽃을 더하다
+            </h1>
+            <p class="text-lg sm:text-2xl font-light mb-8 max-w-xl mx-auto">
+                가장 신선하고 아름다운 꽃으로 당신의 특별한 순간을 완성해 드립니다.
+            </p>
+            <a href="#signature" class="cta-button inline-block bg-pink-500 text-white font-semibold py-3 px-8 rounded-full text-lg shadow-xl hover:bg-pink-600 transition duration-300">
+                시그니처 컬렉션 보기
+            </a>
+        </div>
+    </section>
+
+    <main class="py-16">
+
+        <!-- 2. 시그니처 제작 과정 (vid02.mp4 - 제작 과정) -->
+        <section id="signature" class="container mx-auto px-4 sm:px-6 lg:px-8 mb-20">
+            <h2 class="text-3xl sm:text-4xl font-bold text-center mb-12 text-gray-800">
+                🌿 시그니처 꽃다발 제작의 모든 과정
+            </h2>
+            <div class="flex flex-col lg:flex-row gap-10 items-center">
+                <div class="lg:w-1/2 w-full rounded-2xl overflow-hidden shadow-2xl transition duration-500 hover:shadow-3xl">
+                    <!-- vid02.mp4은 시그니처 꽃다발을 만드는 플로리스트의 전문적인 과정을 담은 영상으로 가정합니다. -->
+                    <video controls muted loop class="w-full h-auto" playsinline>
+                        <source src="vid02.mp4" type="video/mp4">
+                        브라우저가 비디오를 지원하지 않습니다.
+                    </video>
+                </div>
+                <div class="lg:w-1/2 w-full p-4">
+                    <h3 class="text-2xl font-semibold text-pink-500 mb-4">장인의 손길, 한 송이 한 송이 정성으로</h3>
+                    <p class="text-gray-700 mb-4 leading-relaxed">
+                        블라썸 데이즈의 모든 꽃다발은 플로리스트의 섬세한 안목과 기술로 탄생합니다. 꽃의 색감과 형태, 계절감을 고려하여 세상에 단 하나뿐인 특별한 디자인을 선사합니다.
+                    </p>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-center"><span class="text-pink-500 mr-3">✔️</span> 최고 등급의 신선한 꽃 사용</li>
+                        <li class="flex items-center"><span class="text-pink-500 mr-3">✔️</span> 맞춤형 디자인 상담 서비스</li>
+                        <li class="flex items-center"><span class="text-pink-500 mr-3">✔️</span> 환경을 생각하는 포장재 선택</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 계절별 상품 (vid03.mp4 - 화분/식물 및 계절 꽃) -->
+        <section id="seasonal" class="bg-gray-50 py-16">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl sm:text-4xl font-bold text-center mb-12 text-gray-800">
+                    🌱 푸르름을 더하는 계절 상품
+                </h2>
+                <div class="flex flex-col lg:flex-row-reverse gap-10 items-center">
+                    <div class="lg:w-1/2 w-full rounded-2xl overflow-hidden shadow-2xl transition duration-500 hover:shadow-3xl">
+                        <!-- vid03.mp4은 다양한 화분, 식물 및 계절 꽃 상품을 클로즈업한 영상으로 가정합니다. -->
+                        <video controls muted loop class="w-full h-auto" playsinline>
+                            <source src="vid03.mp4" type="video/mp4">
+                            브라우저가 비디오를 지원하지 않습니다.
+                        </video>
+                    </div>
+                    <div class="lg:w-1/2 w-full p-4">
+                        <h3 class="text-2xl font-semibold text-green-600 mb-4">싱그러운 공간을 위한 완벽한 선택</h3>
+                        <p class="text-gray-700 mb-4 leading-relaxed">
+                            꽃다발 외에도 실내 공기를 정화하고 공간에 생기를 불어넣어 줄 다양한 관엽 식물과 시즌별 화분을 만나보세요. 식물 관리 팁도 함께 제공해 드립니다.
+                        </p>
+                        <ul class="space-y-3 text-gray-600">
+                            <li class="flex items-center"><span class="text-green-600 mr-3">🌿</span> 미세먼지 정화 식물 컬렉션</li>
+                            <li class="flex items-center"><span class="text-green-600 mr-3">🌿</span> 초보자도 키우기 쉬운 반려 식물</li>
+                            <li class="flex items-center"><span class="text-green-600 mr-3">🌿</span> 개업/집들이 선물용 고급 화분</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 4. 고객 후기 및 이벤트 (vid04.mp4 - 행복한 고객 모습) -->
+        <section id="review" class="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <h2 class="text-3xl sm:text-4xl font-bold text-center mb-12 text-gray-800">
+                💖 꽃으로 전하는 행복, 고객님의 순간
+            </h2>
+            <div class="flex flex-col lg:flex-row gap-10 items-center">
+                <div class="lg:w-1/2 w-full p-4">
+                    <h3 class="text-2xl font-semibold text-yellow-500 mb-4">감동은 언제나 두 배로 피어납니다</h3>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        블라썸 데이즈의 꽃과 함께한 행복한 순간들을 만나보세요. 저희는 꽃을 단순한 선물이 아닌, 마음을 전하는 매개체라고 믿습니다. 당신의 소중한 기념일을 더욱 빛나게 해드립니다.
+                    </p>
+                    <blockquote class="border-l-4 border-yellow-500 pl-4 italic text-gray-600">
+                        "꽃다발이 너무 예뻐서 받는 순간 눈물이 났어요. 색감 조합이 정말 완벽했습니다!" - 김*희 고객님
+                    </blockquote>
+                </div>
+                <div class="lg:w-1/2 w-full rounded-2xl overflow-hidden shadow-2xl transition duration-500 hover:shadow-3xl">
+                    <!-- vid04.mp4은 꽃을 선물 받은 고객들이 행복해하는 모습을 담은 영상으로 가정합니다. -->
+                    <video controls muted loop class="w-full h-auto" playsinline>
+                        <source src="vid04.mp4" type="video/mp4">
+                        브라우저가 비디오를 지원하지 않습니다.
+                    </video>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 5. 푸터 / 연락처 (CTA) -->
+    <footer id="contact" class="bg-pink-100 py-12">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl font-bold text-pink-700 mb-4">지금 바로 문의하세요!</h2>
+            <p class="text-gray-700 mb-8">
+                특별한 주문 제작, 플라워 클래스 문의 등 궁금한 점이 있다면 언제든지 연락 주세요.
+            </p>
+            <div class="space-y-4 sm:space-y-0 sm:space-x-6">
+                <a href="tel:02-1234-5678" class="cta-button inline-block bg-pink-500 text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-pink-600">
+                    전화 문의 (02-1234-5678)
+                </a>
+                <a href="#" class="cta-button inline-block bg-white text-pink-500 border border-pink-500 font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-pink-50">
+                    온라인 주문서 작성
+                </a>
+            </div>
+            
+            <div class="mt-10 pt-6 border-t border-pink-200">
+                <p class="text-sm text-gray-500">&copy; 2025 Blossom Days. All rights reserved.</p>
+                <p class="text-sm text-gray-500 mt-1">주소: 서울특별시 꽃길 123-45 (매일 10:00 ~ 20:00 운영)</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
